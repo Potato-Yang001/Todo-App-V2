@@ -1,5 +1,5 @@
 import { Container, Navbar, Nav } from "react-bootstrap";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Outlet } from "react-router-dom";
 import useLocalStorage from "use-local-storage";
 import { TodoContext } from "./contexts/TodoContext";
 import ErrorPage from "./pages/Error";
@@ -31,11 +31,12 @@ export default function App() {
     <TodoContext.Provider value={{ todos, setTodos }}>
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Layout />} />
-          <Route index element={<Home />} />
-          <Route path="add" element={<AddTodo />} />
-          <Route path="todo/:id" element={<EditTodo />} />
-          <Route path="*" element={<ErrorPage />} />
+          <Route path="/" element={<Layout />}>
+            <Route index element={<Home />} />
+            <Route path="add" element={<AddTodo />} />
+            <Route path="*" element={<ErrorPage />} />
+            <Route path="todo/:id" element={<EditTodo />} />
+          </Route>
         </Routes>
       </BrowserRouter>
     </TodoContext.Provider>

@@ -1,20 +1,20 @@
 import { useContext, useState } from "react";
 import { TodoContext } from "../contexts/TodoContext";
 import { useNavigate } from "react-router-dom";
-import { Container } from "react-bootstrap";
+import { Container, Form, Button } from "react-bootstrap";
 
 
 export default function AddTodo() {
     const [title, setTitle] = useState('')
     const [description, setDescription] = useState('')
     const [completed, setCompleted] = useState(false)
-    const setToods = useContext(TodoContext).setToods
+    const setTodos = useContext(TodoContext).setTodos
     const todos = useContext(TodoContext).todos
     const navigate = useNavigate()
 
     function addTodo(event) {
         event.preventDefault();
-        setToods([...todos, { id: Date.now(), title, description, completed }])
+        setTodos([...todos, { id: Date.now(), title, description, completed }])
         navigate("/")
     }
 
